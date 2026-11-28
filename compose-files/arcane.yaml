@@ -23,7 +23,9 @@ services:
       PUID: ${PUID}
       PGID: ${PGID}
       TZ: ${TZ}
-      DOCKER_HOST: "tcp://socket-proxy:${SOCKET_PROXY_PORT}"
+      DOCKER_HOST: "tcp://socket-proxy-arcane:${SOCKET_PROXY_PORT}"
     volumes:
       - "${DOCKERDIR}/appdata/arcane:/app/data"
     cgroup: host
+    depends_on:
+      - socket-proxy-arcane

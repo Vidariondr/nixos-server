@@ -19,4 +19,6 @@ services:
       - "${DOZZLE_EXT_PORT}:${DOZZLE_INT_PORT}"
     environment:
       DOZZLE_LEVEL: "info"
-      DOCKER_HOST: "tcp://socket-proxy:${SOCKET_PROXY_PORT}"
+      DOCKER_HOST: "tcp://socket-proxy-dozzle:${SOCKET_PROXY_PORT}"
+    depends_on:
+      - socket-proxy-dozzle

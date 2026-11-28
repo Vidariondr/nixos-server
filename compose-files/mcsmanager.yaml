@@ -45,6 +45,6 @@ services:
       - "${DATADIR}/mcsmanager/daemon/data:/opt/mcsmanager/daemon/data"
       - "${DATADIR}/mcsmanager/daemon/logs:/opt/mcsmanager/daemon/logs"
     environment:
-      DOCKER_HOST: "tcp://socket-proxy:${SOCKET_PROXY_PORT}"
+      DOCKER_HOST: "tcp://socket-proxy-mcsmanager:${SOCKET_PROXY_PORT}"
     depends_on:
-      - socket-proxy
+      - socket-proxy-mcsmanager
