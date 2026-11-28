@@ -23,7 +23,7 @@ services:
       - firefly_db
 
   firefly_db:
-    image: mariadb:11.4.14
+    image: mariadb:11.8.10
     container_name: firefly_db
     networks:
       docker_network:
