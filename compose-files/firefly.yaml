@@ -8,6 +8,11 @@ services:
     security_opt:
       - no-new-privileges:true
     restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     env_file: "${DOCKERDIR}/appdata/firefly/.env"
     ports:
       - "${FIREFLY_WEB_EXT_PORT}:${FIREFLY_WEB_INT_PORT}"
@@ -45,6 +50,11 @@ services:
     security_opt:
       - no-new-privileges:true
     restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     env_file: "${DOCKERDIR}/appdata/firefly/.env"
     command: sh -c "
       apk add tzdata && \

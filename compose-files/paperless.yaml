@@ -3,6 +3,11 @@ services:
     container_name: paperless-redis
     image: docker.io/library/redis:8
     restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     security_opt:
       - no-new-privileges:true
     networks:
@@ -15,6 +20,11 @@ services:
     container_name: paperless-db
     image: docker.io/library/postgres:18
     restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     security_opt:
       - no-new-privileges:true
     networks:
@@ -33,6 +43,11 @@ services:
     security_opt:
       - no-new-privileges:true
     restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     networks:
       docker_network:
         ipv4_address: ${PAPERLESS_IP}
@@ -69,6 +84,11 @@ services:
     security_opt:
       - no-new-privileges:true
     restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     networks:
       docker_network:
         ipv4_address: ${PAPERLESS_GOTENBERG_IP}
@@ -87,6 +107,11 @@ services:
     security_opt:
       - no-new-privileges:true
     restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     networks:
       docker_network:
         ipv4_address: ${PAPERLESS_TIKA_IP}

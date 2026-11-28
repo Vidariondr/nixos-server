@@ -8,6 +8,11 @@ services:
     security_opt:
       - no-new-privileges:true
     restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     ports:
       - "${YAMTRACK_EXT_PORT}:${YAMTRACK_INT_PORT}"
     environment:
@@ -31,5 +36,10 @@ services:
     security_opt:
       - no-new-privileges:true
     restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     volumes:
       - "${DATADIR}/yamtrack/redis:/data"

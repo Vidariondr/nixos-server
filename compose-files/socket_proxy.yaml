@@ -5,6 +5,11 @@ services:
     security_opt:
       - no-new-privileges:true
     restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     networks:
       socket_proxy:
         ipv4_address: ${SOCKET_PROXY_IP}

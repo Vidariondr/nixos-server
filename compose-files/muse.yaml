@@ -8,6 +8,11 @@ services:
     security_opt:
       - no-new-privileges:true
     restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     environment:
       DISCORD_TOKEN: ${MUSE_DISCORD_TOKEN}
       YOUTUBE_API_KEY: ${MUSE_YT_API}

@@ -8,6 +8,11 @@ services:
     security_opt:
       - no-new-privileges:true
     restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     ports:
       - "${MCSMANAGER_WEB_PORT}:${MCSMANAGER_WEB_PORT}"
     volumes:
@@ -26,6 +31,11 @@ services:
     security_opt:
       - no-new-privileges:true
     restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     ports:
       - "${MCSMANAGER_DAEMON_PORT}:${MCSMANAGER_DAEMON_PORT}"
       - "25565:25565"

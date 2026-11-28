@@ -8,6 +8,11 @@ services:
     security_opt:
       - no-new-privileges:true
     restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     ports:
       - "${MINIFLUX_EXT_PORT}:${MINIFLUX_INT_PORT}"
     depends_on:
@@ -26,6 +31,11 @@ services:
     security_opt:
       - no-new-privileges:true
     restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     environment:
       POSTGRES_USER: "miniflux"
       POSTGRES_PASSWORD: "${MINIFLUX_DB_PASSWORD}"
