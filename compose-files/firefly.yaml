@@ -18,7 +18,7 @@ services:
       - firefly_db
 
   firefly_db:
-    image: mariadb:lts
+    image: mariadb:11.4.14
     container_name: firefly_db
     networks:
       docker_network:
@@ -26,13 +26,18 @@ services:
     security_opt:
       - no-new-privileges:true
     restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     env_file: "${DOCKERDIR}/appdata/firefly/.db.env"
     hostname: db
     volumes:
       - "${DOCKERDIR}/appdata/firefly/db:/var/lib/mysql"
 
   firefly_cron:
-    image: alpine
+    image: alpine:3.23.2
     container_name: firefly_cron
     networks:
       docker_network:
