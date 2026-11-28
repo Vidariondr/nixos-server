@@ -36,6 +36,10 @@ services:
       options:
         max-size: "10m"
         max-file: "3"
+    deploy:
+      resources:
+        limits:
+          memory: 1g
     environment:
       POSTGRES_USER: "miniflux"
       POSTGRES_PASSWORD: "${MINIFLUX_DB_PASSWORD}"

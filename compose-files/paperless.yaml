@@ -25,6 +25,10 @@ services:
       options:
         max-size: "10m"
         max-file: "3"
+    deploy:
+      resources:
+        limits:
+          memory: 1g
     security_opt:
       - no-new-privileges:true
     networks:
@@ -48,6 +52,10 @@ services:
       options:
         max-size: "10m"
         max-file: "3"
+    deploy:
+      resources:
+        limits:
+          memory: 2g
     networks:
       docker_network:
         ipv4_address: ${PAPERLESS_IP}
@@ -89,6 +97,10 @@ services:
       options:
         max-size: "10m"
         max-file: "3"
+    deploy:
+      resources:
+        limits:
+          memory: 1g
     networks:
       docker_network:
         ipv4_address: ${PAPERLESS_GOTENBERG_IP}
@@ -112,6 +124,10 @@ services:
       options:
         max-size: "10m"
         max-file: "3"
+    deploy:
+      resources:
+        limits:
+          memory: 1g
     networks:
       docker_network:
         ipv4_address: ${PAPERLESS_TIKA_IP}

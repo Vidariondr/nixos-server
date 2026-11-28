@@ -36,6 +36,10 @@ services:
       options:
         max-size: "10m"
         max-file: "3"
+    deploy:
+      resources:
+        limits:
+          memory: 1g
     env_file: "${DOCKERDIR}/appdata/firefly/.db.env"
     hostname: db
     volumes:
