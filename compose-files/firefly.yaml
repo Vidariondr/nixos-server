@@ -46,7 +46,7 @@ services:
       - "${DOCKERDIR}/appdata/firefly/db:/var/lib/mysql"
 
   firefly_cron:
-    image: alpine:3.23.2
+    image: alpine:3.24.4
     container_name: firefly_cron
     networks:
       docker_network:
