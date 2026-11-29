@@ -28,7 +28,7 @@ services:
       - yamtrack-db
 
   yamtrack-db:
-    image: redis:8.6.2-alpine
+    image: redis:8.12.0-alpine
     container_name: yamtrack-db
     networks:
       docker_network:
