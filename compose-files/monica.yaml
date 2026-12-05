@@ -33,7 +33,7 @@ services:
       - monica_db
 
   monica_db:
-    image: mariadb:11.8.5
+    image: mariadb:11.8.10
     container_name: monica_db
     networks:
       docker_network:
