@@ -1,6 +1,6 @@
 services:
   monica:
-    image: monica:4.1.2-apache
+    image: monica:6.0.0-apache
     container_name: monica
     networks:
       docker_network:
