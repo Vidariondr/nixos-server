@@ -1,6 +1,6 @@
 services:
   muse:
-    image: ghcr.io/museofficial/muse:2.12.2
+    image: ghcr.io/museofficial/muse:2.12.3
     container_name: muse
     networks:
       docker_network:
